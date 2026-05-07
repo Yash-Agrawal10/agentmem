@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Literal, Protocol, runtime_checkable
 
 Role = Literal["system", "user", "assistant"]
 
@@ -26,6 +26,7 @@ class ChatTrace:
     usage: TokenUsage
 
 
+@runtime_checkable
 class LLMClient(Protocol):
     def chat(
         self,
