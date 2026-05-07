@@ -1,21 +1,46 @@
-from typing import Protocol, runtime_checkable
+from dataclasses import dataclass
+from typing import Literal, Protocol
+
+Role = Literal["system", "user", "assistant"]
 
 
-@runtime_checkable
+@dataclass(frozen=True)
+class Message:
+    role: Role
+    content: str
+
+
+@dataclass(frozen=True)
+class TokenUsage:
+    input_tokens: int
+    output_tokens: int
+
+    @property
+    def total_tokens(self) -> int:
+        return self.input_tokens + self.output_tokens
+
+
+@dataclass(frozen=True)
+class ChatTrace:
+    content: str
+    usage: TokenUsage
+
+
 class LLMClient(Protocol):
-    """Minimal interface for LLM calls used by the library.
-
-    Concrete implementations (Groq, Claude, etc.) live in experiments/llm/
-    and are injected by callers — the library has no provider dependency.
-    """
-
     def chat(
         self,
-        messages: list[dict[str, str]],
+        messages: list[Message],
         *,
         model: str,
         max_tokens: int = 1024,
         temperature: float = 0.0,
-    ) -> str:
-        """Send a list of {role, content} messages and return the reply text."""
-        ...
+    ) -> str: ...
+
+    def chat_with_trace(
+        self,
+        messages: list[Message],
+        *,
+        model: str,
+        max_tokens: int = 1024,
+        temperature: float = 0.0,
+    ) -> ChatTrace: ...
