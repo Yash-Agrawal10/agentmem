@@ -1,0 +1,7 @@
+[project]
+name = "agentmem"
+version = "0.1.0"
+description = "Memory system for long-running AI agents"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
