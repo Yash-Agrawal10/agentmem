@@ -5,8 +5,11 @@ supported by vLLM, Ollama, Groq, Together AI, and others. This is NOT tied
 to OpenAI or ChatGPT — point LLM_BASE_URL at any compatible server.
 
 Required env vars:
-    LLM_BASE_URL  e.g. https://api.groq.com/openai/v1 or http://localhost:8000/v1
-    LLM_API_KEY   API key if the server requires one; set to "none" for vLLM
+    LLM_BASE_URL    e.g. https://api.groq.com/openai/v1 or http://localhost:8000/v1
+    LLM_API_KEY     API key if the server requires one; omit or set to "none" for vLLM
+    LLM_MODEL       default model for answering (e.g. llama-3.3-70b-versatile on Groq,
+                    meta-llama/Llama-3.3-70B-Instruct on vLLM)
+    LLM_JUDGE_MODEL default model for judging/grading; falls back to LLM_MODEL if unset
 """
 import os
 
@@ -17,7 +20,8 @@ from agentmem.llm.protocol import ChatTrace, LLMClient, Message, TokenUsage
 
 load_dotenv()
 
-DEFAULT_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_MODEL = os.environ.get("LLM_MODEL", "llama-3.3-70b-versatile")
+DEFAULT_JUDGE_MODEL = os.environ.get("LLM_JUDGE_MODEL", DEFAULT_MODEL)
 
 
 class OpenAIClient:

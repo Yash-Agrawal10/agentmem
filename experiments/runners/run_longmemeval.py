@@ -18,7 +18,7 @@ from agentmem.memory.protocol import MemoryStore
 from benchmarks.longmemeval.grader import LLMGrader
 from benchmarks.longmemeval.loader import EvalItem, load
 from benchmarks.longmemeval.prompt import build_messages
-from experiments.llm.client import DEFAULT_MODEL, OpenAIClient
+from experiments.llm.client import DEFAULT_JUDGE_MODEL, DEFAULT_MODEL, OpenAIClient
 
 ROOT = Path(__file__).parent.parent.parent
 
@@ -76,7 +76,7 @@ def main() -> None:
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Model for answering")
     parser.add_argument(
         "--grader-model",
-        default=DEFAULT_MODEL,
+        default=DEFAULT_JUDGE_MODEL,
         dest="grader_model",
         help="Model for grading",
     )
