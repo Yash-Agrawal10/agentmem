@@ -13,9 +13,12 @@ dev = [
     "ruff>=0.15.12",
 ]
 experiments = [
-    "groq>=1.2.0",
+    "openai>=2.36.0",
     "python-dotenv>=1.2.2",
 ]
+
+[tool.uv]
+default-groups = ["dev", "experiments"]
 
 [build-system]
 requires = ["hatchling"]

@@ -12,12 +12,13 @@ import argparse
 import json
 from pathlib import Path
 
+from agentmem.llm.protocol import LLMClient
 from agentmem.memory.full_context import FullContextMemoryStore
 from agentmem.memory.protocol import MemoryStore
 from benchmarks.longmemeval.grader import LLMGrader
 from benchmarks.longmemeval.loader import EvalItem, load
 from benchmarks.longmemeval.prompt import build_messages
-from experiments.llm.groq_client import DEFAULT_MODEL, GroqClient
+from experiments.llm.client import DEFAULT_MODEL, OpenAIClient
 
 ROOT = Path(__file__).parent.parent.parent
 
@@ -38,7 +39,7 @@ def _make_store(name: str) -> MemoryStore:
 def _run_item(
     item: EvalItem,
     store: MemoryStore,
-    llm: GroqClient,
+    llm: LLMClient,
     grader: LLMGrader,
     model: str,
     max_chars: int | None,
@@ -93,7 +94,7 @@ def main() -> None:
     limit_str = str(args.limit) if args.limit is not None else "all"
     output_name = args.output or f"{args.store}_{args.data}_{limit_str}"
 
-    llm = GroqClient()
+    llm = OpenAIClient()
     grader = LLMGrader(llm, args.grader_model)
     items = load(DATA_DIR / SPLITS[args.data], limit=args.limit)
 

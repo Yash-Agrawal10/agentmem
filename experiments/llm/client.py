@@ -1,7 +1,17 @@
+"""LLM client for experiments.
+
+Uses the OpenAI-compatible REST API (POST /v1/chat/completions), which is
+supported by vLLM, Ollama, Groq, Together AI, and others. This is NOT tied
+to OpenAI or ChatGPT — point LLM_BASE_URL at any compatible server.
+
+Required env vars:
+    LLM_BASE_URL  e.g. https://api.groq.com/openai/v1 or http://localhost:8000/v1
+    LLM_API_KEY   API key if the server requires one; set to "none" for vLLM
+"""
 import os
 
 from dotenv import load_dotenv
-from groq import Groq
+from openai import OpenAI
 
 from agentmem.llm.protocol import ChatTrace, LLMClient, Message, TokenUsage
 
@@ -10,9 +20,12 @@ load_dotenv()
 DEFAULT_MODEL = "llama-3.3-70b-versatile"
 
 
-class GroqClient:
-    def __init__(self, api_key: str | None = None) -> None:
-        self._client = Groq(api_key=api_key or os.environ["GROQ_API_KEY"])
+class OpenAIClient:
+    def __init__(self) -> None:
+        self._client = OpenAI(
+            base_url=os.environ["LLM_BASE_URL"],
+            api_key=os.environ.get("LLM_API_KEY", "none"),
+        )
 
     def chat(
         self,
@@ -49,4 +62,4 @@ class GroqClient:
         )
 
 
-assert isinstance(GroqClient, LLMClient)
+assert isinstance(OpenAIClient(), LLMClient)
